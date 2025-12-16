@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card p-4 col-md-5 mx-auto text-center">
+    <h5>Delete Client</h5>
+    <p>Are you sure you want to delete <strong>{{ client.name }}</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger">Yes, Delete</button>
+        {% if request.user.groups.all.0.name == "Admin" %}
+        <a href="{% url 'client_list' %}" class="btn btn-secondary">Cancel</a>
+        {% endif %}
+    </form>
+</div>
+
+{% endblock %}

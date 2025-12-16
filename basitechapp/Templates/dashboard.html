@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Clients</h6>
+            <h2>{{ total_clients }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Projects</h6>
+            <h2>{{ total_projects }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Clicks</h6>
+            <h2>{{ clicks }}</h2>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Conversions</h6>
+            <h2>{{ conversions }}</h2>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 mt-5">
+    <h4>Campaign Performance</h4>
+    <canvas id="campaignChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('campaignChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Clicks', 'Conversions'],
+        datasets: [{
+            label: 'Performance',
+            data: [{{ clicks }}, {{ conversions }}],
+            backgroundColor: ['#eeb300', '#00bf63']
+        }]
+    }
+});
+</script>
+
+{% endblock %}

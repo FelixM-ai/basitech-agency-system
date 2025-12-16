@@ -1,0 +1,41 @@
+:root {
+    --gold: #eeb300;
+    --green: #00bf63;
+    --white: #ffffff;
+    --black: #000000;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+}
+
+.navbar {
+    background-color: var(--black);
+}
+
+.navbar-brand {
+    color: var(--gold);
+}
+
+.btn-main {
+    background-color: var(--gold);
+    color: var(--black);
+    border-radius: 30px;
+}
+
+.btn-main:hover {
+    background-color: var(--green);
+    color: var(--white);
+}
+
+.card {
+    border-radius: 15px;
+    border-left: 6px solid var(--gold);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.footer {
+    background-color: var(--black);
+    color: var(--white);
+}
